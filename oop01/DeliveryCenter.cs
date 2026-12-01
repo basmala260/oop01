@@ -11,7 +11,7 @@ namespace oop01
         {
             get
             {
-                if (index < 0 || index > shipments.Length)
+                if (index < 0 || index >=shipments.Length)
                 {
                     return null;
                 }
@@ -20,7 +20,7 @@ namespace oop01
 
             set
             {
-                if (index > 0 && index < shipments.Length)
+                if (index >=0 && index<shipments.Length)
                 {
                     shipments[index] = value;
                 }
@@ -32,7 +32,7 @@ namespace oop01
             {
                 for (int i = 0; i < shipments.Length; i++)
                 {
-                    if (shipments[i].TrackingCode == trackingCode)
+                    if (shipments[i]!=null&& shipments[i]?.TrackingCode!=null && shipments[i]?.TrackingCode == trackingCode)
                     {
                         return shipments[i];
                     }

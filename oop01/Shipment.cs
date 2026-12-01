@@ -8,8 +8,8 @@ namespace oop01
     internal class Shipment
     {
         #region private fields
-        private string trackingcode;
-        private string description;
+        private string? trackingcode;
+        private string? description;
         private int weight;
         private decimal deliveryfee;
         private DeliveryAddress destination;
@@ -21,7 +21,7 @@ namespace oop01
         /* Each constructor must initialize the object with valid data:
              * validation in main method(before passing value to constructor)
         */
-        public Shipment(string code)
+        public Shipment(string? code)
         {
             trackingcode = code;
             Description = "Unknown";
@@ -31,7 +31,7 @@ namespace oop01
 
         }
         //===================================
-        public Shipment(string trackingCode,string description, int weight, decimal deliveryFee,DeliveryAddress destination)
+        public Shipment(string?trackingCode,string?description, int weight, decimal deliveryFee,DeliveryAddress destination)
         {
             this.trackingcode = trackingCode;
             Description =description;
@@ -46,14 +46,14 @@ namespace oop01
 
         #region property
         //====================TrackingCode================
-        public string TrackingCode
+        public string? TrackingCode
         {
         get{
                 return trackingcode;
             }
         }
         //====================Description===================
-        public string Description
+        public string? Description
         {
             get
             {
@@ -62,9 +62,9 @@ namespace oop01
 
             set
             {
-                if (value != null&&value.Trim().Length > 0 )
+                if (value!= null&&value.Trim().Length >0 )
                 {
-                    Description = value;
+                    description = value;
                 }
             }
           

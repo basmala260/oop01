@@ -62,7 +62,7 @@ namespace oop01
 
             set
             {
-                if (value!= null&&value.Trim().Length >0 )
+                if (!string.IsNullOrWhiteSpace(value))
                 {
                     description = value;
                 }
